@@ -72,8 +72,10 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SIZEOF_VOID_P EQUAL 4)
   add_compile_definitions(_FILE_OFFSET_BITS=64)
 
   # Use 64-bit time_t even in 32-bit builds.  Skip this with
-  # system libarchive because its ABI uses the default time_t.
-  if (NOT CMAKE_USE_SYSTEM_LIBARCHIVE)
+  # system libarchive because its ABI uses the default time_t,
+  # or with CMake_NO_64BIT_TIME_T for a build whose C++ library
+  # has the default time_t.
+  if (NOT CMAKE_USE_SYSTEM_LIBARCHIVE AND NOT CMake_NO_64BIT_TIME_T)
     add_compile_definitions(_TIME_BITS=64)
   endif()
 endif()
